@@ -15,12 +15,12 @@ data — by mapping a scenario's domain mixture onto the attention heads that ma
 <table>
   <tr>
     <td align="center">
-      <a href="https://openreview.net/forum?id=fvkCjFvWKf"><strong>📄 Read the paper</strong></a><br>
+      <a href="https://proceedings.mlr.press/v306/zhiren26a.html"><strong>📄 Read the paper</strong></a><br>
       <sub>ICML 2026 · method &amp; results</sub>
     </td>
     <td align="center">
       <a href="https://gongzhiren.github.io/SubspacePathPruner-website/"><strong>🌐 Explore the project</strong></a><br>
-      <sub>Visual story and highlights</sub>
+      <a href="https://gongzhiren.github.io/SubspacePathPruner-website/tutorial.html"><sub>Watch the tutorial</sub></a>
     </td>
     <td align="center">
       <a href="#quick-start--pruned-inference"><strong>⚡ Quick start</strong></a><br>
@@ -34,7 +34,7 @@ data — by mapping a scenario's domain mixture onto the attention heads that ma
 </table>
 
 [![Paper](https://img.shields.io/badge/OpenReview-fvkCjFvWKf-b31b1b.svg)](https://openreview.net/forum?id=fvkCjFvWKf)
-[![Venue](https://img.shields.io/badge/ICML-2026-8a2be2.svg)](https://openreview.net/forum?id=fvkCjFvWKf)
+[![Venue](https://img.shields.io/badge/ICML-2026-8a2be2.svg)](https://proceedings.mlr.press/v306/zhiren26a.html)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -255,9 +255,12 @@ semantic-similarity scoring and no LLM judge** — see `src/evaluation/answer_ev
 @inproceedings{gong2026subspacepath,
   title     = {SubspacePath Pruner: Inference-time Pruning via Probe-based Representation-Parameter Coupling},
   author    = {Gong, Zhiren and Hou, Yikun and Wu, Fan and Wang, Che and Zhang, Fuyao and Wu, Tiantong and Hao, Yurong and Zhang, Jiaming and Duan, Yiyang and Wang, Tiantong and Huang, Fei and Yuen, Chau and Lim, Wei Yang Bryan},
-  booktitle = {Forty-third International Conference on Machine Learning},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
   year      = {2026},
-  url       = {https://openreview.net/forum?id=fvkCjFvWKf}
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {164085--164144},
+  url       = {https://proceedings.mlr.press/v306/zhiren26a.html}
 }
 ```
 

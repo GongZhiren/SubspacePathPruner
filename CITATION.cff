@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+message: "Please cite this work when using the software."
+title: "SubspacePath Pruner: Inference-time Pruning via Probe-based Representation-Parameter Coupling"
+type: software
+repository-code: "https://github.com/GongZhiren/SubspacePathPruner"
+url: "https://gongzhiren.github.io/SubspacePathPruner-website/"
+authors:
+  - family-names: Gong
+    given-names: Zhiren
+  - family-names: Hou
+    given-names: Yikun
+  - family-names: Wu
+    given-names: Fan
+  - family-names: Wang
+    given-names: Che
+  - family-names: Zhang
+    given-names: Fuyao
+  - family-names: Wu
+    given-names: Tiantong
+  - family-names: Hao
+    given-names: Yurong
+  - family-names: Zhang
+    given-names: Jiaming
+  - family-names: Duan
+    given-names: Yiyang
+  - family-names: Wang
+    given-names: Tiantong
+  - family-names: Huang
+    given-names: Fei
+  - family-names: Yuen
+    given-names: Chau
+  - family-names: Lim
+    given-names: Wei Yang Bryan
+preferred-citation:
+  type: conference-paper
+  title: "SubspacePath Pruner: Inference-time Pruning via Probe-based Representation-Parameter Coupling"
+  authors:
+    - family-names: Gong
+      given-names: Zhiren
+    - family-names: Hou
+      given-names: Yikun
+    - family-names: Wu
+      given-names: Fan
+    - family-names: Wang
+      given-names: Che
+    - family-names: Zhang
+      given-names: Fuyao
+    - family-names: Wu
+      given-names: Tiantong
+    - family-names: Hao
+      given-names: Yurong
+    - family-names: Zhang
+      given-names: Jiaming
+    - family-names: Duan
+      given-names: Yiyang
+    - family-names: Wang
+      given-names: Tiantong
+    - family-names: Huang
+      given-names: Fei
+    - family-names: Yuen
+      given-names: Chau
+    - family-names: Lim
+      given-names: Wei Yang Bryan
+  year: 2026
+  collection-title: "Proceedings of the 43rd International Conference on Machine Learning"
+  volume: 306
+  start: 164085
+  end: 164144
+  url: "https://proceedings.mlr.press/v306/zhiren26a.html"
