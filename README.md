@@ -1,59 +1,46 @@
-<div align="center">
-
-# SubspacePath Pruner
-
-### Inference-Time, Training-Free Structured Pruning via Probe-Based Representation–Parameter Coupling
-
-**SubspacePath Pruner compiles a scenario-specific pruned subnetwork of a frozen
-LLM at inference time — no fine-tuning, no gradient updates, no scenario training
-data — by mapping a scenario's domain mixture onto the attention heads that matter.**
-
 <p align="center">
-  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, Yikun Hou, Fan Wu, Che Wang, Fuyao Zhang, Tiantong Wu, Yurong Hao, Jiaming Zhang, Yiyang Duan, Tiantong Wang, Fei Huang, Chau Yuen, Wei Yang Bryan Lim
+  <a name="subspacepath-pruner"></a>
+  <a href="https://gongzhiren.github.io/SubspacePathPruner-website/"><img src="assets/banner.png" width="100%" alt="SubspacePath Pruner project page"></a>
 </p>
 
+<h2 align="center">Inference-Time, Training-Free Structured Pruning via Probe-Based Representation–Parameter Coupling</h2>
+
+<p align="center">
+  Lightweight probes select attention heads from a scenario’s mix of domains.<br>
+  Reuse <strong>one mask across turns</strong> without fine-tuning or scenario training data.
+</p>
+
+<p align="center">
+  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren&nbsp;Gong</strong></a> · Yikun&nbsp;Hou · Fan&nbsp;Wu · Che&nbsp;Wang · Fuyao&nbsp;Zhang · Tiantong&nbsp;Wu · Yurong&nbsp;Hao · Jiaming&nbsp;Zhang · Yiyang&nbsp;Duan · Tiantong&nbsp;Wang · Fei&nbsp;Huang · Chau&nbsp;Yuen · Wei&nbsp;Yang&nbsp;Bryan&nbsp;Lim
+</p>
+
+<div align="center">
 <table>
   <tr>
-    <td align="center">
-      <a href="https://proceedings.mlr.press/v306/zhiren26a.html"><strong>📄 Read the paper</strong></a><br>
-      <sub>ICML 2026 · method &amp; results</sub>
+    <td align="center" width="230">
+      <a href="https://proceedings.mlr.press/v306/zhiren26a.html"><strong>📄 Paper</strong></a><br>
+      <sub>ICML 2026</sub>
     </td>
-    <td align="center">
-      <a href="https://gongzhiren.github.io/SubspacePathPruner-website/"><strong>🌐 Explore the project</strong></a><br>
-      <a href="https://gongzhiren.github.io/SubspacePathPruner-website/tutorial.html"><sub>Watch the tutorial</sub></a>
+    <td align="center" width="230">
+      <a href="https://gongzhiren.github.io/SubspacePathPruner-website/"><strong>🌐 Project</strong></a><br>
+      <sub><a href="https://gongzhiren.github.io/SubspacePathPruner-website/tutorial.html">Tutorial</a></sub>
     </td>
-    <td align="center">
-      <a href="#quick-start--pruned-inference"><strong>⚡ Quick start</strong></a><br>
-      <sub>Pruned inference out of the box</sub>
-    </td>
-    <td align="center">
-      <a href="#pretrained-artifacts"><strong>🧩 Use the artifacts</strong></a><br>
-      <sub>Shipped probes for 4 models</sub>
+    <td align="center" width="230">
+      <a href="#quick-start--pruned-inference"><strong>⚡ Start</strong></a><br>
+      <sub>4 models</sub>
     </td>
   </tr>
 </table>
 
-[![Paper](https://img.shields.io/badge/OpenReview-fvkCjFvWKf-b31b1b.svg)](https://openreview.net/forum?id=fvkCjFvWKf)
-[![Venue](https://img.shields.io/badge/ICML-2026-8a2be2.svg)](https://proceedings.mlr.press/v306/zhiren26a.html)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
-[![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Paper](https://img.shields.io/badge/OpenReview-Forum-536179.svg?style=flat-square)](https://openreview.net/forum?id=fvkCjFvWKf)
+[![Venue](https://img.shields.io/badge/ICML-2026-8a2be2.svg?style=flat-square)](https://proceedings.mlr.press/v306/zhiren26a.html)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?style=flat-square)](https://www.python.org)
+[![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg?style=flat-square)](https://pytorch.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-078579.svg?style=flat-square)](LICENSE)
 
-[Why](#why-subspacepath-pruner) · [Method](#method) · [Quick start](#quick-start--pruned-inference) · [Offline stage](#reproduce-the-offline-stage) · [Artifacts](#pretrained-artifacts) · [Citation](#citation)
+[**Why**](#why-subspacepath-pruner) · [**Method**](#method) · [**Install**](#installation) · [**Probes**](#pretrained-artifacts) · [**Offline&nbsp;stage**](#reproduce-the-offline-stage) · [**Evaluation**](#evaluation-protocol) · [**Citation**](#citation)
 
 </div>
-
-<p align="center">
-  <img src="assets/overview.png" alt="SubspacePath Pruner: DBS domain axes and PSP probe-based head-wise pruning coupling representation subspaces to sparse attention pathways" width="100%">
-</p>
-
-<p align="center"><em>Representation subspaces that align with semantic domains are coupled with sparse, reusable attention-head pathways — lightweight probes map a scenario onto the heads it needs and prune the rest under a budget.</em></p>
-
-## News
-
-- **2026 — ICML release.** Pretrained probe / importance / whitelist artifacts for
-  four models, an out-of-the-box pruned-inference runner, and the full offline
-  training pipeline.
 
 ## Why SubspacePath Pruner?
 
@@ -64,6 +51,12 @@ sparse, reusable **attention-head pathways** in parameter space. A handful of
 lightweight linear probes, trained once offline, map a scenario's domain mixture
 onto the heads that matter and prune the rest under a budget — so the pruned model
 is just a structured head mask over the original frozen weights.
+
+<p align="center">
+  <img src="assets/overview.png" alt="SubspacePath Pruner: DBS domain axes and PSP probe-based head-wise pruning coupling representation subspaces to sparse attention pathways" width="100%">
+</p>
+
+<p align="center"><em>Representation subspaces that align with semantic domains are coupled with sparse, reusable attention-head pathways — lightweight probes map a scenario onto the heads it needs and prune the rest under a budget.</em></p>
 
 <table>
   <tr>
@@ -142,8 +135,8 @@ models/Llama-2-13b-chat-hf/
 
 ## Quick start — pruned inference
 
-The offline artifacts for the four models already ship in
-`outputs/<model>/ppd_pipeline/`, so pruned inference runs immediately:
+After [installation](#installation), run pruned inference with the bundled
+[probes and head scores](#pretrained-artifacts). The offline stage is optional.
 
 ```bash
 python scripts/run_inference.py \
@@ -222,7 +215,9 @@ All data ships with the repository.
 
 ## Pretrained artifacts
 
-`outputs/<model>/ppd_pipeline/` ships, for each of the four models:
+[Qwen2.5-7B](outputs/Qwen2.5-7B-Instruct/ppd_pipeline/) · [Qwen2.5-14B](outputs/Qwen14B/ppd_pipeline/) · [Llama-3.1-8B](outputs/llama-3.1-8b/ppd_pipeline/) · [Llama-2-13B](outputs/Llama-2-13b-chat-hf/ppd_pipeline/)
+
+Each model ships with the following files in `outputs/<model>/ppd_pipeline/`.
 
 | File | Contents |
 |------|----------|
@@ -248,6 +243,12 @@ semantic-similarity scoring and no LLM judge** — see `src/evaluation/answer_ev
   `--quantization int4` in `train_offline.py`.
 - History (multi-turn context) is **off by default**; enable with `--use_history true`.
 - `peft` is only needed if your base model path is a LoRA/PEFT adapter (optional).
+
+## News
+
+- **2026 — ICML release.** Pretrained probe / importance / whitelist artifacts for
+  four models, an out-of-the-box pruned-inference runner, and the full offline
+  training pipeline.
 
 ## Citation
 
